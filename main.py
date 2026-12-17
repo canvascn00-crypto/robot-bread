@@ -9,6 +9,8 @@ def main():
     src = os.path.join(here, "artwork.png")
     with open(src, "rb") as f:
         data = f.read()
+    if not data.startswith(b"\x89PNG\r\n\x1a\n"):
+        raise ValueError("artwork.png is not a PNG file")
     os.makedirs("/output", exist_ok=True)
     dst = "/output/entry.png"
     # Write twice to guarantee a complete file even if the first write
